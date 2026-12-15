@@ -251,7 +251,7 @@ public:
 
 	static void MonthCalendar(short year, short month) {
 
-		string Months[12] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Agu", "Sep", "Oct", "Nov", "Dec" };
+		string Months[12] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
 		short FirstDayInMonth = DayOfWeekOrder(1, month, year);
 		short line = 0;
 
@@ -539,12 +539,12 @@ public:
 
 	static int UpdatedDiffDaysBetweenDate1AndDate2(clsDate Date1, clsDate Date2, bool IncludeEndDay = false) {
 
-		short flage = 1;
+		short flag = 1;
 		short counter = 0;
 
 		if (Date1LessThanDate2(Date2, Date1)) {
 			SwapDates(Date1, Date2);
-			flage = -1;
+			flag = -1;
 		}
 
 		while (!Date1EqualDate2(Date1, Date2)) {
@@ -553,7 +553,7 @@ public:
 			counter++;
 		}
 
-		return (IncludeEndDay) ? counter + 1 * flage : counter * flage;
+		return (IncludeEndDay) ? counter + 1 * flag : counter * flag;
 
 	}
 
@@ -800,13 +800,13 @@ public:
 
 
 
-	static clsDate AddOneMilinumOnDate(clsDate Date) {
+	static clsDate AddOneMillenniumOnDate(clsDate Date) {
 
 		return AddXCenturyOnDate(Date, 10);
 	}
 
-	clsDate AddOneMilinumOnDate() {
-		return AddOneMilinumOnDate(*this);
+	clsDate AddOneMillenniumOnDate() {
+		return AddOneMillenniumOnDate(*this);
 	}
 
 
@@ -840,7 +840,7 @@ public:
 
 
 
-	static clsDate MullXDaysFromDate(clsDate Date, int days) {
+	static clsDate MulXDaysFromDate(clsDate Date, int days) {
 
 		for (int i = 1; i <= days; i++) {
 
@@ -850,43 +850,43 @@ public:
 		return Date;
 	}
 
-	clsDate MullXDaysFromDate(int days) {
-		return MullXDaysFromDate(*this, days);
+	clsDate MulXDaysFromDate(int days) {
+		return MulXDaysFromDate(*this, days);
 	}
 
 
 
 
 
-	static clsDate MullOneWeekFromDate(clsDate Date) {
+	static clsDate MulOneWeekFromDate(clsDate Date) {
 
-		return MullXDaysFromDate(Date, 7);
+		return MulXDaysFromDate(Date, 7);
 	}
 
 
-	clsDate MullOneWeekFromDate() {
-		return MullOneWeekFromDate(*this);
+	clsDate MulOneWeekFromDate() {
+		return MulOneWeekFromDate(*this);
 	}
 
 
 
 
-	static clsDate MullXWeekFromDate(clsDate Date, int week) {
+	static clsDate MulXWeekFromDate(clsDate Date, int week) {
 
 		for (int i = 1; i <= week; i++) {
 
-			MullOneWeekFromDate(Date);
+			MulOneWeekFromDate(Date);
 		}
 
 		return Date;
 	}
 
-	clsDate MullXWeekFromDate(int week) {
-		return MullXWeekFromDate(*this, week);
+	clsDate MulXWeekFromDate(int week) {
+		return MulXWeekFromDate(*this, week);
 	}
 
 
-	static clsDate MullOneMonthFromDate(clsDate Date) {//6/1/2022
+	static clsDate MulOneMonthFromDate(clsDate Date) {//6/1/2022
 
 		if (Date._Month == 1) {
 
@@ -905,80 +905,80 @@ public:
 		return Date;
 	}
 
-	clsDate MullOneMonthFromDate() {
-		return MullOneMonthFromDate(*this);
+	clsDate MulOneMonthFromDate() {
+		return MulOneMonthFromDate(*this);
 	}
 
 
 
-	static clsDate MullXMonthFromDate(clsDate Date, int month) {
+	static clsDate MulXMonthFromDate(clsDate Date, int month) {
 
 		for (int i = 1; i <= month; i++) {
 
-			MullOneMonthFromDate(Date);
+			MulOneMonthFromDate(Date);
 		}
 
 		return Date;
 	}
 
-	clsDate MullXMonthFromDate(int month) {
-		return MullXMonthFromDate(*this, month);
+	clsDate MulXMonthFromDate(int month) {
+		return MulXMonthFromDate(*this, month);
 	}
 
 
 
-	static clsDate MullOneYearFromDate(clsDate Date) {
+	static clsDate MulOneYearFromDate(clsDate Date) {
 
-		return MullXMonthFromDate(Date, 12);
+		return MulXMonthFromDate(Date, 12);
 	}
 
-	clsDate MullOneYearFromDate() {
-		return MullOneYearFromDate(*this);
+	clsDate MulOneYearFromDate() {
+		return MulOneYearFromDate(*this);
 	}
 
 
 
-	static clsDate MullXYearFromDate(clsDate Date, int year) {
+	static clsDate MulXYearFromDate(clsDate Date, int year) {
 
 		for (int i = 1; i <= year; i++) {
 
-			MullOneYearFromDate(Date);
+			MulOneYearFromDate(Date);
 		}
 
 		return Date;
 	}
 
-	clsDate MullXYearFromDate(int year) {
-		return MullXYearFromDate(*this, year);
+	clsDate MulXYearFromDate(int year) {
+		return MulXYearFromDate(*this, year);
 	}
 
 
 
 
-	static clsDate MullOneDecadeFromDate(clsDate Date) {
-		return MullXYearFromDate(Date, 10);
+	static clsDate MulOneDecadeFromDate(clsDate Date) {
+		return MulXYearFromDate(Date, 10);
 	}
 
-	clsDate MullOneDecadeFromDate() {
-		return MullOneDecadeFromDate(*this);
+	clsDate MulOneDecadeFromDate() {
+		return MulOneDecadeFromDate(*this);
 	}
 
 
 
 
-	static clsDate MullXDecadeFromDate(clsDate Date, int decade) {
+	static clsDate MulXDecadeFromDate(clsDate Date, int decade) {
 
 		for (int i = 1; i <= decade; i++) {
 
-			MullOneDecadeFromDate(Date);
+			MulOneDecadeFromDate(Date);
 		}
 
 		return Date;
 	}
 
 
-	clsDate MullXDecadeFromDate(int decade) {
-		return MullXDecadeFromDate(*this, decade);
+	clsDate MulXDecadeFromDate(int decade) {
+		return MulXDecadeFromDate(*this, decade);
 	}
 
 
@@ -986,42 +986,42 @@ public:
 
 
 
-	static clsDate MullOneCenturyFromDate(clsDate Date) {
+	static clsDate MulOneCenturyFromDate(clsDate Date) {
 
-		return MullXDecadeFromDate(Date, 10);
+		return MulXDecadeFromDate(Date, 10);
 	}
 
 
-	clsDate MullOneCenturyFromDate() {
-		return MullOneCenturyFromDate(*this);
+	clsDate MulOneCenturyFromDate() {
+		return MulOneCenturyFromDate(*this);
 	}
 
 
 
 
-	static clsDate MullXCenturyFromDate(clsDate Date, int century) {
+	static clsDate MulXCenturyFromDate(clsDate Date, int century) {
 
 		for (int i = 1; i <= century; i++) {
 
-			MullOneCenturyFromDate(Date);
+			MulOneCenturyFromDate(Date);
 		}
 
 		return Date;
 	}
 
-	clsDate MullXCenturyFromDate(int century) {
-		return MullXCenturyFromDate(*this, century);
+	clsDate MulXCenturyFromDate(int century) {
+		return MulXCenturyFromDate(*this, century);
 	}
 
 
 
-	static clsDate MullMilinumFromDate(clsDate Date) {
+	static clsDate MulMillenniumFromDate(clsDate Date) {
 
-		return MullXCenturyFromDate(Date, 10);
+		return MulXCenturyFromDate(Date, 10);
 	}
 
-	clsDate MullMilinumFromDate() {
-		return MullMilinumFromDate(*this);
+	clsDate MulMillenniumFromDate() {
+		return MulMillenniumFromDate(*this);
 	}
 
 
@@ -1225,7 +1225,7 @@ public:
 
 
 
-	static string DateFormating(clsDate Date, string format = "dd/mm/yyyy") {
+	static string DateFormatting(clsDate Date, string format = "dd/mm/yyyy") {
 
 		string result = format;
 
@@ -1237,7 +1237,7 @@ public:
 	}
 
 
-	string DateFormating(string format = "dd/mm/yyyy") {
-		return DateFormating(*this, format);
+	string DateFormatting(string format = "dd/mm/yyyy") {
+		return DateFormatting(*this, format);
 	}
 };

@@ -1,82 +1,245 @@
-# 📅 clsDate – C++ Date Utility Class
+# cpp-strdate
 
-`clsDate` is a powerful, high-level C++ library designed for sophisticated date management and time calculations. It provides an extensive set of tools for date manipulation, comparison, formatting, and calendar operations, demonstrating advanced **Object-Oriented Programming (OOP)** and manual logic implementation.
+`cpp-strdate` is a header-only C++ library providing string processing and date utilities through `clsString` and `clsDate`. The implementation uses `std::string`, `std::vector`, and standard C++ facilities directly, with zero external dependencies.
 
----
+## Project Overview & Purpose
 
-## 🛠 Features & Services
+`cpp-strdate` provides two self-contained utility classes for applications that need direct access to common string and date operations:
 
-The library is organized into logical categories to handle all date-time requirements:
+- `clsString` implements string length, word counting, case conversion, character analysis, splitting, trimming, joining, replacement, reversal, and punctuation removal.
+- `clsDate` implements date construction, leap-year and month calculations, date arithmetic, comparison, formatting, weekday analysis, and calendar rendering.
+- Both headers support instance and static usage and can be combined directly for parsing and formatting date values.
 
-| Category | Features |
-| :--- | :--- |
-| **Date Creation** | Current system date, from string "dd/mm/yyyy", from day/month/year, from day-of-year order. |
-| **Access & Modification** | Get/Set Day, Month, and Year. |
-| **Date Analysis** | Leap year check, days in month/year, day of the week, weekend & business day check, age in days. |
-| **Date Manipulation** | Add/Subtract days, weeks, months, years, decades, centuries, and millennia. |
-| **Date Comparison** | Less than, equal, greater than, precise difference in days. |
-| **Formatting & Display** | Convert to string, custom formatting (dd/mm/yyyy), split & replace logic. |
-| **Calendar Display** | Full monthly and yearly calendars printed to console. |
-| **Vacation & Work** | Count vacation days, calculate vacation end date, days until end of month/year/week. |
+## Project Structure
 
----
+| File | Purpose |
+| --- | --- |
+| `clsString.h` | `clsString` class for string analysis, transformation, splitting, trimming, joining, and reversal. |
+| `clsDate.h` | `clsDate` class for date arithmetic, calendars, comparisons, formatting, and vacation calculations. |
+| `README.md` | Project documentation and usage examples. |
+| `LICENSE` | MIT License text. |
 
-## 📊 Commonly Used Methods
+## Features & API Summary
 
-### ⚙️ Creation & Access
-`clsDate()`, `clsDate(day, month, year)`, `clsDate("dd/mm/yyyy")`, `Day()`, `Month()`, `Year()`, `setDay()`.
+### `clsString`
 
-### 🔍 Analysis & Comparison
-`LeapYear()`, `Weekend()`, `BusinessDay()`, `AgeInDays()`, `Date1LessThanDate2()`, `Date1EqualDate2()`, `Date1AfterDate2()`.
+#### Creation and value access
 
-### 🔄 Manipulation & Formatting
-`AddOneDayOnDate()`, `AddXDaysOnDate()`, `MulOneDayFromDate()`, `convertDateToString()`, `DateFormating()`.
+- `clsString()`
+- `clsString(string value)`
+- `Value()`
+- `setValue(string value)`
 
-### 🗓 Calendar & Vacation
-`MonthCalendar()`, `YearCalendar()`, `NumbersDaysOfVacation()`, `ReturnVacationDate()`.
+#### Length and words
 
----
+- `Length(string text)` / `Length()`
+- `CountWords(string text)` / `CountWords()`
+- `PrintEachWordInString(string text)` / `PrintEachWordInString()`
+- `FirstLetterOfEachWord(string text)` / `FirstLetterOfEachWord()`
 
-## 💻 Example Usage
+#### Case conversion
 
-### 1️⃣ Basic Operations & Printing
+- `UpperFirstLetterOfEachWord(...)`
+- `LowerFirstLetterOfEachWord(...)`
+- `UpperAllLettersOfString(...)`
+- `LowerAllLettersOfString(...)`
+- `InvertCharacterCase(char character)`
+- `InvertAllLettersCaseOfString(...)`
+
+#### Character and text analysis
+
+- `CountSmallCapitalLettersInString(...)`
+- `CountLetterOfString(string text, char C, bool Match = false)`
+- `CheckCharIsVowel(char character)`
+- `CountVowelChar(...)`
+- `PrintAllVowelInString(...)`
+
+#### Splitting, trimming, joining, replacing, and reversal
+
+- `Split(string text, string del = " ")` / `Split(string del = " ")`
+- `TrimLeftForString(...)`
+- `TrimRightForString(...)`
+- `TrimForString(...)`
+- `JoinString(vector<string> vText, string del)`
+- `JoinString(string arr[], short length, string del)`
+- `ReverseString(string text)` / `ReverseString()`
+- `ReplaceWordInString(...)`
+- `RemovePunctuations(...)`
+
+### `clsDate`
+
+#### Creation and access
+
+- `clsDate()`
+- `clsDate(string Date)`
+- `clsDate(short day, short month, short year)`
+- `clsDate(short Days, short year)` for day order in a year
+- `GetSystemDate()`
+- `getSystemTimeAndDate()`
+- `Day()`, `Month()`, `Year()`
+- `setDay(short day)`, `setMonth(short month)`, `setYear(short year)`
+
+#### Analysis and calendar calculations
+
+- `LeapYear(...)`
+- `DaysInFeb(...)`
+- `NumbersOfDaysInYear(...)`
+- `NumbersOfHoursInYear(...)`
+- `NumbersOfMinInYear(...)`
+- `NumbersOfSecInYear(...)`
+- `NumbersOfDaysInMonth(...)`
+- `NumbersOfHoursInMonth(...)`
+- `NumbersOfMinInMonth(...)`
+- `NumbersOfSecInMonth(...)`
+- `DayNameOfWeek(short num)`
+- `DayOfWeekOrder(...)`
+- `MonthCalendar(...)`
+- `YearCalendar(...)`
+- `ValidDate(...)`
+- `LastDayInMonth(...)`
+- `LastMonthInYear(...)`
+
+#### Comparison and differences
+
+- `Date1LessThanDate2(...)`
+- `Date1EqualDate2(...)`
+- `Date1AfterDate2(...)`
+- `compareDates(clsDate Date1, clsDate Date2)`
+- `DiffDaysBetweenDate1AndDate2(...)`
+- `UpdatedDiffDaysBetweenDate1AndDate2(...)`
+- `SwapDates(...)`
+- `AgeInDays(...)`
+
+#### Date arithmetic
+
+- `AddDaysOnDate(short Days)`
+- `AddOneDayOnDate(...)`
+- `AddXDaysOnDate(...)`
+- `AddOneWeekOnDate(...)`, `AddXWeekOnDate(...)`
+- `AddOneMonthOnDate(...)`, `AddXMonthOnDate(...)`
+- `AddOneYearOnDate(...)`, `AddXYearOnDate(...)`
+- `AddOneDecadeOnDate(...)`, `AddXDecadeOnDate(...)`
+- `AddOneCenturyOnDate(...)`, `AddXCenturyOnDate(...)`
+- `AddOneMillenniumOnDate(...)`
+- `MulOneDayFromDate(...)`
+- `MulXDaysFromDate(...)`, `MulOneWeekFromDate(...)`, `MulXWeekFromDate(...)`
+- `MulOneMonthFromDate(...)`, `MulXMonthFromDate(...)`
+- `MulOneYearFromDate(...)`, `MulXYearFromDate(...)`
+- `MulOneDecadeFromDate(...)`, `MulXDecadeFromDate(...)`
+- `MulOneCenturyFromDate(...)`, `MulXCenturyFromDate(...)`
+- `MulMillenniumFromDate(...)`
+
+#### Workdays, vacation, and formatting
+
+- `Weekend(...)`
+- `endOfWeek(...)`
+- `BusinessDay(...)`
+- `NumberDaysUntilWeekend(...)`
+- `NumberDaysUntilEndMonth(...)`
+- `NumbersOfDaysUntilEndYear(...)`
+- `NumbersDaysOfVacation(...)`
+- `ReturnVacationDate(...)`
+- `convertDateToString(...)`
+- `DateFormatting(...)`
+
+## Dual-Usage Model
+
+Each class supports both instance-style and static-style use.
+
 ```cpp
-clsDate today;
-today.Print(); // Output: 21/12/2025
+clsString text("hello world");
+text.UpperFirstLetterOfEachWord();
+cout << text.Value(); // Hello World
 ```
-### 2️⃣ Handling Leap Years & Adding Days
+
 ```cpp
-clsDate myDate(28, 2, 2024); // Leap Year
-myDate.AddXDaysOnDate(3);
-cout << myDate.DateFormating(); // Output: 2/3/2024
+cout << clsString::UpperAllLettersOfString("hello"); // HELLO
 ```
-### 3️⃣ Difference Between Dates
+
 ```cpp
-clsDate start(1, 1, 2025);
-clsDate end(10, 1, 2025);
-cout << start.DiffDaysBetweenDate1AndDate2(end); // Output: 9
+clsDate date(1, 1, 2025);
+date.AddOneDayOnDate();
+
+clsDate copy = clsDate::AddXDaysOnDate(clsDate(31, 12, 2024), 1);
 ```
-### 4️⃣ Calendar & Vacation Logic
+
+Static overloads generally accept a `clsDate` or string explicitly, while instance overloads operate on the object's stored value or date.
+
+## Code Examples
+
+Compile the headers as part of a C++ source file:
+
 ```cpp
-clsDate vacationStart(20, 12, 2025);
-// Calculate return date after 10 business days
-clsDate vacationEnd = clsDate::ReturnVacationDate(vacationStart, 10);
-cout << vacationEnd.DateFormating(); // Output: 2/1/2026
+#include "clsString.h"
+#include "clsDate.h"
+#include <iostream>
+using namespace std;
 
-// Print monthly calendar
-vacationStart.MonthCalendar();
+int main()
+{
+    clsString text("cpp strdate");
+
+    text.UpperFirstLetterOfEachWord();
+    cout << text.Value() << endl; // Cpp Strdate
+
+    cout << clsString::Length("custom") << endl; // 6
+    cout << clsString::CountWords("cpp strdate") << endl; // 2
+
+    return 0;
+}
 ```
----
 
-## 🎯 Project Purpose
-- The main goal of this project is hands-on practice and demonstrating:
+### Date arithmetic
 
-- Full OOP Implementation: Mastering objects, static methods, encapsulation, and class relationships.
+```cpp
+#include "clsDate.h"
+#include <iostream>
+using namespace std;
 
-- Advanced Manual Logic: Implementing leap years, month-end detection, and date differences without external libraries.
+int main()
+{
+    clsDate date(28, 2, 2024);
+    date.AddOneDayOnDate();
 
-- Problem-Solving: Handling complex time intervals and edge cases.
----
+    cout << date.convertDateToString() << endl; // 29/2/2024
+    cout << date.DateFormatting("yyyy-mm-dd") << endl; // 2024-2-29
 
-## 📜 License
-This project is provided for educational and experimental purposes only.
+    clsDate start(1, 1, 2025);
+    clsDate end(10, 1, 2025);
+    cout << start.DiffDaysBetweenDate1AndDate2(end) << endl; // 9
+
+    return 0;
+}
+```
+
+### String and date utilities together
+
+```cpp
+#include "clsString.h"
+#include "clsDate.h"
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main()
+{
+    string input = clsString::TrimForString(" 29/2/2024 ");
+    clsDate date(input);
+
+    cout << clsDate::DateFormatting(date, "dd/mm/yyyy") << endl; // 29/2/2024
+
+    vector<string> parts = clsString::Split(
+        clsString::TrimForString(input),
+        "/"
+    );
+
+    if (!parts.empty())
+        cout << clsString::UpperAllLettersOfString(parts[1]) << endl; // 2
+
+    return 0;
+}
+```
+
+## Notes & License
+
+`cpp-strdate` is distributed as two header files that can be included in C++ projects without a build-time dependency. The MIT-licensed source is provided in [LICENSE](LICENSE).
